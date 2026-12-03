@@ -29,8 +29,10 @@ export default function Dashboard({ user }) {
 
   return (
     <>
-      <h1>Личный кабинет</h1>
-      <p>Пользователь: {user.login}</p>
+      <div className="row">
+        <h1>Личный кабинет</h1>
+        <p>Пользователь: {user.login}</p>
+      </div>
       <Slider slides={slides}/>
       <div className="row">
         <h2>Мои заявки</h2>
@@ -49,7 +51,7 @@ export default function Dashboard({ user }) {
             <p>{item.description}</p>
             <p>Количество участников: {item.quantity}</p>
             <p>Дата путешествия: {item.visit_date}</p>
-            <p>Статус: {statusLabel(item.status)}</p>
+            <p>Статус: <span className="status-badge">{statusLabel(item.status)}</span></p>
           </ItemCard>
         ))}
       </div>
