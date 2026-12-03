@@ -69,6 +69,16 @@ export default function AuthPage({ register = false }) {
     }
   }
 
+  if (register && message) {
+    return (
+      <section className="card stack">
+        <h1>Регистрация завершена</h1>
+        <p role="status">{message}</p>
+        <button type="button" className="btn" onClick={() => window.location.assign(loginHref)}>Войти</button>
+      </section>
+    )
+  }
+
   return (
     <>
       <h1>{register ? 'Регистрация' : 'Вход'}</h1>
@@ -99,7 +109,6 @@ export default function AuthPage({ register = false }) {
         ))}
         {register && <small>Логин: латиница и цифры, 6–50 символов. Пароль: от 8 символов, не более 72 байт в UTF-8 (для латиницы — 72 символа, для кириллицы — 36).</small>}
         {error && <p className="form-error" role="alert">{error}</p>}
-        {message && <p className="form-message" role="status">{message} <a href={loginHref}>Войти</a></p>}
         <button className="btn" disabled={saving}>
           {saving ? "Подождите..." : register ? "Зарегистрироваться" : "Войти"}
         </button>

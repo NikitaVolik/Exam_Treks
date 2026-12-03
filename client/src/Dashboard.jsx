@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import { statusLabel } from "./statuses.js";
 import Slider from "./Slider.jsx";
+import ItemCard from "./ItemCard.jsx";
 
 const slides = [
   { src: '/images/slide-camp.webp', alt: 'Изображение 1' },
@@ -43,13 +44,13 @@ export default function Dashboard({ user }) {
       )}
       <div className="grid cols-2">
         {items.map(item => (
-          <article key={item.id} className="card stack">
+          <ItemCard key={item.id} item={item}>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
             <p>Количество участников: {item.quantity}</p>
             <p>Дата путешествия: {item.visit_date}</p>
             <p>Статус: {statusLabel(item.status)}</p>
-          </article>
+          </ItemCard>
         ))}
       </div>
     </>

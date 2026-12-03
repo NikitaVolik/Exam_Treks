@@ -10,6 +10,7 @@ export default function NewItemPage() {
   })
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [errors, setErrors] = useState({})
   const [message, setMessage] = useState('')
 
   function change(event) {
@@ -25,6 +26,7 @@ export default function NewItemPage() {
 
     setSaving(true)
     setError('')
+    setErrors({})
     setMessage('')
     
     try {
@@ -42,15 +44,26 @@ export default function NewItemPage() {
       setMessage(`${data.message}. Номер: ${data.id}`)
     } catch (err) {
       setError(err.message)
+      setErrors(err.fields || {})
     } finally {
       setSaving(false)
     }
   }
 
+  if (message) {
+    return (
+      <section className="card stack">
+        <h1>Заявка оформлена</h1>
+        <p role="status">{message}</p>
+        <button type="button" className="btn" onClick={() => window.location.assign("/account")}>Мои заявки</button>
+      </section>
+    )
+  }
+
   return (
     <>
       <h1>Новая заявка</h1>
-      <form className="card stack" onSubmit={submit}>
+      <form className="card stack" onSubmit={submit} noValidate>
         <label className="field">
           <span>Маршрут</span>
           <select
@@ -66,6 +79,9 @@ export default function NewItemPage() {
             <option value="Лесной кемпинг">Лесной кемпинг</option>
             <option value="Поход по долине">Поход по долине</option>
           </select>
+          {errors.title && (
+            <small className="field-error">{errors.title}</small>
+          )}
         </label>
         <label className="field">
           <span>Количество участников</span>
@@ -80,6 +96,9 @@ export default function NewItemPage() {
             step="1"
             disabled={saving}
           />
+          {errors.quantity && (
+            <small className="field-error">{errors.quantity}</small>
+          )}
         </label>
         <label className="field">
           <span>Описание</span>
@@ -92,6 +111,9 @@ export default function NewItemPage() {
             maxLength={500}
             disabled={saving}
           />
+          {errors.description && (
+            <small className="field-error">{errors.description}</small>
+          )}
         </label>
         <label className="field">
           <span>Дата путешествия</span>
@@ -104,9 +126,11 @@ export default function NewItemPage() {
             maxLength={10}
             disabled={saving}
           />
+          {errors.visit_date && (
+            <small className="field-error">{errors.visit_date}</small>
+          )}
         </label>
         {error && <p className="form-error" role="alert">{error}</p>}
-        {message && <p className="form-message" role="status">{message} <a href="/account">Мои заявки</a></p>}
         <button className="btn" disabled={saving}>
           {saving ? "Сохранение.." : "Добавить"}
         </button>
